@@ -16,4 +16,15 @@ const getPokemons = async () => {
   }
 }
 
-export default { getPokemons }
+const getPokemonById = async (id) => { 
+  try {
+    const response = await axios.get(`https://pokeapi.co/api/v2/pokemon/${id}/`)
+    return (response.data)
+  }
+  catch {
+    'it works'
+  }
+
+}
+
+export default { getPokemons, getPokemonById }
