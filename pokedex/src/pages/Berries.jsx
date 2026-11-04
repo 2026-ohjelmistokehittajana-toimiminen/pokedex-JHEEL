@@ -6,23 +6,84 @@ const Container = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 60px;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  padding: 24px;
 `
 
 const ListBox = styled.div`
+  flex: 0 0 260px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
   p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 6px 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-transform: capitalize;
+    transition: background 0.2s;
+  }
+
+  p:hover {
+    background: #fdf0f4;
+  }
+
+  button {
+    background: #d6336c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #a61e4d;
+  }
+
+  button:active {
+    transform: scale(0.97);
   }
 `
 
 const DetailsBox = styled.div`
   min-width: 250px;
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 
   h2 {
-    margin-top: 0;
+    margin: 0 0 12px;
+    text-transform: capitalize;
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    vertical-align: middle;
   }
 
   p {
-    margin: 14px 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  p:last-child {
+    border-bottom: none;
   }
 `
 

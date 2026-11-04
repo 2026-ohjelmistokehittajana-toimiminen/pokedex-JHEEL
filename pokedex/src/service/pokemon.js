@@ -8,7 +8,7 @@ const mapResults = (({ results }) => results.map(({ url, name }) => ({
 
 const getPokemons = async () => {
   try {
-    const response = await axios.get('https://pokeapi.co/api/v2/pokemon/?limit=50')
+    const response = await axios.get('https://pokeapi.co/api/v2/pokemon/?limit=1351')
     return mapResults(response.data)
   }
   catch {
@@ -29,7 +29,7 @@ const getPokemonById = async (id) => {
 
 const getBerries = async () => {
   try {
-    const response = await axios.get(`https://pokeapi.co/api/v2/berry/`)
+    const response = await axios.get(`https://pokeapi.co/api/v2/berry/?limit=100`)
     return mapResults(response.data)
 
   }
