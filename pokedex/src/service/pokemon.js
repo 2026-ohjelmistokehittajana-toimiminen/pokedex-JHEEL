@@ -22,9 +22,35 @@ const getPokemonById = async (id) => {
     return (response.data)
   }
   catch {
-    'it works'
+    'Issues loading pokemons id'
   }
 
 }
 
-export default { getPokemons, getPokemonById }
+const getBerries = async () => {
+  try {
+    const response = await axios.get(`https://pokeapi.co/api/v2/berry/`)
+    return mapResults(response.data)
+
+  }
+  catch {
+    'Issues loading berries'
+  }
+
+}
+
+const getBerryById = async (id) => {
+  try {
+    
+    const response = await axios.get(`https://pokeapi.co/api/v2/berry/${id}/`)
+    return (response.data)
+  
+  }
+  catch {
+    'Issues loading berry id'
+  }
+}
+
+
+
+export default { getPokemons, getPokemonById, getBerries, getBerryById }
