@@ -30,6 +30,7 @@ const Berries = () => {
   const [berries, setBerries] = useState([])
   const [selectedBerry, setSelectedBerry] = useState(null)
   const [berryDetails, setBerryDetails] = useState(null)
+  const [berrySprite, setBerrySprite] = useState(null)
 
   useEffect(() => {
     pokemonService
@@ -46,6 +47,19 @@ const Berries = () => {
       .then((data) => setBerryDetails(data))
       .catch((error) => console.log(error))
   }, [selectedBerry])
+
+  useEffect(() => {
+    const itemUrl = berryDetails?.item?.url
+    if (!itemUrl) {
+      setBerrySprite(null)
+      return
+    }
+
+    pokemonService
+      .getItemByUrl(itemUrl)
+      .then((item) => setBerrySprite(item.sprites.default))
+      .catch((error) => console.log(error))
+  }, [berryDetails])
 
   return (
     <div>
@@ -64,6 +78,7 @@ const Berries = () => {
         {berryDetails && (
           <DetailsBox>
             <h2>Details for {berryDetails.name}</h2>
+            {berrySprite && <img src={berrySprite} alt={berryDetails.item.name} />}
             <p>Growth Time: {berryDetails.growth_time}</p>
             <p>Max Harvest: {berryDetails.max_harvest}</p>
             <p>Size: {berryDetails.size}</p>

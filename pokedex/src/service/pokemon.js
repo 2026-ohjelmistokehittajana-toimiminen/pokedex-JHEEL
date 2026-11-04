@@ -51,6 +51,11 @@ const getBerryById = async (id) => {
   }
 }
 
+const getItemByUrl = async (url) => {
+  const response = await axios.get(url)
+  return response.data
+}
 
 
-export default { getPokemons, getPokemonById, getBerries, getBerryById }
+
+export default { getPokemons, getPokemonById, getBerries, getBerryById, getItemByUrl }
