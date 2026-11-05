@@ -7,12 +7,11 @@ const Page = styled.div`
   max-width: 480px;
   margin: 0 auto;
   padding: 24px;
-  font-family: system-ui, sans-serif;
-  color: #222;
 
   button {
     background: none;
-    border: 1px solid #ccc;
+    color: var(--text-color);
+    border: 1px solid var(--muted-border);
     border-radius: 6px;
     padding: 6px 14px;
     cursor: pointer;
@@ -20,7 +19,7 @@ const Page = styled.div`
   }
 
   button:hover {
-    background: #f3f3f3;
+    background: var(--hover-background);
   }
 
   img {
@@ -34,9 +33,9 @@ const Page = styled.div`
 
 const Card = styled.div`
   margin-top: 16px;
-  background: #fff;
+  background: var(--surface-background);
   border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 10px var(--shadow-color);
   padding: 24px;
   text-align: center;
 `
@@ -53,7 +52,7 @@ const Stat = styled.p`
   justify-content: space-between;
   margin: 0;
   padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--muted-border);
   text-align: left;
 
   &:last-child {
@@ -79,24 +78,44 @@ const TypeTag = styled.p`
 `
 
 const PokemonInfo = () => {
-  const { id } = useParams()
+  const { id, name } = useParams()
   const [pokemon, setPokemon] = useState(null)
+  const [error, setError] = useState('')
   useEffect(() => {
-    pokemonService
-      .getPokemonById(id)
-      .then(data => setPokemon(data))
-  }, [id])
+    let cancelled = false
+
+    const request = name
+      ? pokemonService.getPokemonByName(name)
+      : pokemonService.getPokemonById(id)
+
+    request
+      .then(data => {
+        if (!cancelled) {
+          setPokemon(data)
+          setError('')
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPokemon(null)
+          setError(`Could not find Pokémon ${name ? `named "${name}"` : `with ID ${id}`}.`)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [id, name])
 
   const navigate = useNavigate()
 
-  if (!pokemon)
-    return null
   return (
     <Page>
       <h1>Pokemon Info</h1>
       <button onClick={() => navigate('/')}>back</button>
 
-      <Card>
+      {error && <p role="alert">{error}</p>}
+      {pokemon && <Card>
         <Name>{pokemon.name}</Name>
         <img src={pokemon.sprites.front_default} alt={pokemon.name} />
 
@@ -112,7 +131,7 @@ const PokemonInfo = () => {
         <Types>
           {pokemon.types.map(t => <TypeTag key={t.type.name}>{t.type.name}</TypeTag>)}
         </Types>
-      </Card>
+      </Card>}
     </Page>
   )
 }

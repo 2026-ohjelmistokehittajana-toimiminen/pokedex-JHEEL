@@ -17,14 +17,13 @@ const getPokemons = async () => {
 }
 
 const getPokemonById = async (id) => { 
-  try {
-    const response = await axios.get(`https://pokeapi.co/api/v2/pokemon/${id}/`)
-    return (response.data)
-  }
-  catch {
-    'Issues loading pokemons id'
-  }
+  const response = await axios.get(`https://pokeapi.co/api/v2/pokemon/${id}/`)
+  return response.data
+}
 
+const getPokemonByName = async (name) => {
+  const response = await axios.get(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}/`)
+  return response.data
 }
 
 const getBerries = async () => {
@@ -58,4 +57,4 @@ const getItemByUrl = async (url) => {
 
 
 
-export default { getPokemons, getPokemonById, getBerries, getBerryById, getItemByUrl }
+export default { getPokemons, getPokemonById, getPokemonByName, getBerries, getBerryById, getItemByUrl }

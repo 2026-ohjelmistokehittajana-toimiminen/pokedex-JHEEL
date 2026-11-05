@@ -6,8 +6,6 @@ const Container = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 60px;
-  font-family: system-ui, sans-serif;
-  color: #222;
   padding: 24px;
 `
 
@@ -15,10 +13,10 @@ const ListBox = styled.div`
   flex: 0 0 260px;
   max-height: 70vh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--surface-background);
   border-radius: 12px;
   padding: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px var(--shadow-color);
 
   p {
     display: flex;
@@ -32,7 +30,7 @@ const ListBox = styled.div`
   }
 
   p:hover {
-    background: #fdf0f4;
+    background: var(--hover-background);
   }
 
   button {
@@ -57,10 +55,10 @@ const ListBox = styled.div`
 const DetailsBox = styled.div`
   min-width: 250px;
   flex: 1;
-  background: #fff;
+  background: var(--surface-background);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 10px var(--shadow-color);
 
   h2 {
     margin: 0 0 12px;
@@ -79,7 +77,7 @@ const DetailsBox = styled.div`
     justify-content: space-between;
     margin: 0;
     padding: 8px 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--muted-border);
   }
 
   p:last-child {
