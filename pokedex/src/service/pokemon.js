@@ -55,6 +55,18 @@ const getItemByUrl = async (url) => {
   return response.data
 }
 
+const getCurrencies = async () => {
+  const response = await axios.get(
+    'https://pokeapi.co/api/v2/currency/?limit=100'
+  )
+  return mapResults(response.data)
+}
 
+const getCurrencyById = async (id) => {
+  const response = await axios.get(
+    `https://pokeapi.co/api/v2/currency/${id}/`
+  )
+  return response.data
+}
 
-export default { getPokemons, getPokemonById, getPokemonByName, getBerries, getBerryById, getItemByUrl }
+export default { getPokemons, getPokemonById, getPokemonByName, getBerries, getBerryById, getItemByUrl, getCurrencies, getCurrencyById }

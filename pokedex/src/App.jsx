@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import PokemonInfo from './pages/PokemonInfo'
 import Berries from './pages/Berries'
 import Pokeball from './components/pokeball'
+import Currencies from './pages/Currencies'
 
 const GlobalStyle = createGlobalStyle`
 
@@ -156,6 +157,7 @@ const App = () => {
           <Tabs>
             <Tab to="/" end>Pokédex</Tab>
             <Tab to="/berries">Berries</Tab>
+            <Tab to="/currencies">Currencies</Tab>
             <ThemeButton
               type="button"
               onClick={() => setIsDarkMode((darkMode) => !darkMode)}
@@ -171,6 +173,7 @@ const App = () => {
         <Route path='/pokemon/:name' element={<PokemonInfo />} />
         <Route path='/:id' element={<PokemonInfo />} />
         <Route path='/berries' element={<Berries />} />
+        <Route path="/currencies" element={<Currencies />} />
       </Routes>
     </>
   )
